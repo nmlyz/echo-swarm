@@ -17,6 +17,8 @@ def check_gate(text):
         raise GateError(f"gate_length: {len(text)} chars, need 1..160")
     if "\n" in text.strip():
         raise GateError("gate_one_line: entry must be a single line")
+    if sum(text.count(mark) for mark in ".!?") != 1:
+        raise GateError("gate_one_sentence: entry must be one sentence")
     try:
         text.encode("utf-8")
     except UnicodeEncodeError as exc:
